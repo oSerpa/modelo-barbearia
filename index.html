@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo Barbearia Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: site completo de barbearia, pronto para trocar nome e cores
+   IDEA a vitrine de uma barbearia com poste listrado e uma agenda de papel no balcão
+   PICTURE poste de barbeiro gigante e cadeira em cena; a agenda de horários é a peça principal
+   COLOUR verde garrafa quase preto #0f1a17, osso #f1ece2, vermelho barbeiro #c8322b, azul poste #2b5fa8
+   TYPE Big Shoulders Display + Inter
+   LAYOUT laptop: título à esquerda, cena à direita; agenda em duas colunas com resumo fixo; celular: tudo em uma coluna */
+:root{color-scheme:dark;--bg:#0f1a17;--deep:#0a1210;--panel:#16241f;--line:#2a3a34;--ink:#f1ece2;--soft:#b9b3a6;--red:#c8322b;--red2:#e14a3f;--blue:#2b5fa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;border:0;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red2)}
+.btn.ghost{border:2px solid var(--ink);background:transparent}
+.btn:focus-visible,.chip:focus-visible,.slot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 30px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(40px,5.5vw,60px)}
+.note{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#f3d34a;color:#14110a;font-size:14px;padding:9px max(5vw,16px)}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;text-align:center}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:24px;text-decoration:none;letter-spacing:.02em}
+.logo i{display:block;width:12px;height:30px;border-radius:3px;background:repeating-linear-gradient(-35deg,var(--red) 0 6px,var(--ink) 6px 10px,var(--blue) 10px 14px,var(--ink) 14px 18px)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--soft)}nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:720px){nav ul{display:none}}
+</style>
+<div class="demo"><div class="wrap"><b>Site de demonstração.</b><span>Nome, logo, cores, fotos, serviços, preços, barbeiros e horários: tudo é personalizado para a sua barbearia.</span></div></div>
+<nav><div class="wrap">
+<a class="logo" href="#inicio"><i></i>SUA BARBEARIA</a>
+<ul><li><a href="#servicos">Serviços</a></li><li><a href="#agenda">Agendar</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#planos">Planos</a></li><li><a href="#local">Local</a></li></ul>
+<a class="btn red" href="#agenda">Agendar horário</a>
+</div></nav>
+
+<style>
+.hero{background:var(--deep);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px;padding:clamp(34px,5vw,70px) max(5vw,16px)}
+.hero h1{font-size:clamp(58px,9vw,118px);font-weight:900;text-transform:uppercase}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:18px;color:var(--soft);max-width:32em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:15px}
+.facts b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:30px;line-height:1;color:var(--ink)}
+.facts span{color:var(--soft)}
+.scene{position:relative;aspect-ratio:1/1}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.pole{animation:roll 3s linear infinite}
+@keyframes roll{to{transform:translateY(-48px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:400px;width:100%;margin:0 auto}}
+</style>
+<header class="hero" id="inicio"><div class="wrap">
+<div>
+<h1>Corte, barba e <span>respeito</span></h1>
+<p>Barbearia de bairro com hora marcada de verdade. Escolha o serviço, o barbeiro e o horário em menos de um minuto, direto pelo celular.</p>
+<div class="cta"><a class="btn red" href="#agenda">Agendar agora</a><a class="btn ghost" href="#servicos">Ver serviços e preços</a></div>
+<div class="facts"><div><b>1 min</b><span>para agendar</span></div><div><b>3</b><span>barbeiros</span></div><div><b>Seg a sáb</b><span>9h às 20h</span></div></div>
+</div>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 400 400">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c26"/><stop offset="1" stop-color="#0f1a17"/></linearGradient>
+<linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5a52"/><stop offset="1" stop-color="#1d302a"/></linearGradient>
+<pattern id="st" width="40" height="48" patternUnits="userSpaceOnUse" patternTransform="skewY(-32)"><rect width="40" height="48" fill="#f1ece2"/><rect width="40" height="16" fill="#c8322b"/><rect y="24" width="40" height="10" fill="#2b5fa8"/></pattern>
+<clipPath id="pc"><rect x="300" y="70" width="40" height="230" rx="6"/></clipPath>
+</defs>
+<rect x="20" y="20" width="360" height="360" rx="22" fill="url(#wall)"/>
+<rect x="70" y="56" width="190" height="150" rx="95" fill="url(#mirror)" stroke="#c8b98f" stroke-width="5"/>
+<path d="M100 120 Q150 80 210 96" stroke="#f1ece2" stroke-width="6" stroke-linecap="round" opacity=".18" fill="none"/>
+<rect x="20" y="318" width="360" height="62" rx="0" fill="#0a1210"/>
+<rect x="20" y="318" width="360" height="5" fill="#2a3a34"/>
+<ellipse cx="166" cy="352" rx="92" ry="10" fill="#000" opacity=".4"/>
+<rect x="150" y="300" width="34" height="30" fill="#2a3a34"/>
+<rect x="110" y="332" width="114" height="12" rx="6" fill="#1d2a25"/>
+<rect x="96" y="240" width="140" height="50" rx="14" fill="#8e221d"/>
+<rect x="96" y="240" width="140" height="14" rx="7" fill="#c8322b"/>
+<rect x="196" y="150" width="50" height="112" rx="16" fill="#8e221d"/>
+<rect x="196" y="150" width="16" height="112" rx="8" fill="#c8322b"/>
+<rect x="84" y="226" width="46" height="12" rx="6" fill="#c8b98f"/>
+<rect x="84" y="236" width="10" height="34" rx="4" fill="#2a3a34"/>
+<rect x="128" y="286" width="20" height="10" rx="3" fill="#c8b98f"/>
+<rect x="294" y="56" width="52" height="18" rx="6" fill="#c8b98f"/>
+<rect x="294" y="296" width="52" height="18" rx="6" fill="#c8b98f"/>
+<g clip-path="url(#pc)"><rect class="pole" x="300" y="60" width="40" height="300" fill="url(#st)"/></g>
+<rect x="300" y="74" width="12" height="222" fill="#fff" opacity=".16"/>
+<circle cx="320" cy="50" r="12" fill="#c8b98f"/>
+<g fill="#c8b98f"><rect x="40" y="330" width="40" height="6" rx="3"/><circle cx="46" cy="333" r="6"/><rect x="250" y="328" width="34" height="10" rx="3" fill="#f1ece2" opacity=".8"/></g>
+</svg>
+</div>
+</div></header>
+
+<style>
+.serv{background:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.scard h3{font-family:Inter,sans-serif;font-weight:700;font-size:18px}
+.scard p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.scard .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-family:"Big Shoulders Display",sans-serif;font-size:30px;font-weight:800;color:var(--red2);white-space:nowrap}
+.dur{font-size:14px;color:var(--soft);white-space:nowrap}
+.scard button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.scard button:hover{border-color:var(--ink)}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band serv" id="servicos"><div class="wrap">
+<div class="sec-h"><h2>Serviços</h2><span class="note">Preços e serviços de exemplo, ajustados para cada barbearia.</span></div>
+<div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<style>
+.agenda{background:var(--ink);color:#14110a}
+.agenda .note{color:#5b564c}
+.ag{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.step{background:#fff;border:1px solid #ddd5c6;border-radius:14px;padding:20px;margin-bottom:14px}
+.step h3{font-family:Inter,sans-serif;font-size:17px;font-weight:700;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.step h3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#14110a;color:#fff;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid #cfc6b5;background:#faf7f1;cursor:pointer;text-align:left;color:#14110a}
+.chip small{display:block;font-size:13px;color:#6a6458}
+.chip[aria-pressed=true]{background:#14110a;border-color:#14110a;color:#fff}
+.chip[aria-pressed=true] small{color:#d7d0c2}
+.chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slot{min-height:44px;border-radius:8px;border:1.5px solid #cfc6b5;background:#faf7f1;cursor:pointer;font-variant-numeric:tabular-nums;font-weight:600;color:#14110a}
+.slot[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.slot:disabled{background:#ece6da;border-color:#ece6da;color:#a39d90;cursor:not-allowed;text-decoration:line-through}
+.empty{color:#6a6458;font-size:15px;margin:0}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.form input{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border-radius:8px;border:1.5px solid #cfc6b5;background:#faf7f1;color:#14110a}
+.form input:focus{outline:3px solid var(--red);outline-offset:1px}
+.sum{position:sticky;top:84px;background:#14110a;color:var(--ink);border-radius:14px;padding:22px}
+.sum h3{font-size:30px;margin-bottom:14px}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0 0 16px}
+.sum dt{color:var(--soft);font-size:14px}
+.sum dd{margin:0;font-weight:600;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #3a352b;padding-top:12px;margin-bottom:16px}
+.total b{font-family:"Big Shoulders Display",sans-serif;font-size:36px;white-space:nowrap}
+.sum .btn{width:100%}
+.sum .btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:#ff8a80;font-size:14px;min-height:20px;margin:8px 0 0}
+@media(max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band agenda" id="agenda"><div class="wrap">
+<div class="sec-h"><h2>Agende seu horário</h2><span class="note">Agenda funcionando de verdade nesta demonstração. Os horários ocupados são simulados.</span></div>
+<div class="ag">
+<div>
+<div class="step"><h3><i>1</i>Serviço</h3><div class="chips" id="pickServ"></div></div>
+<div class="step"><h3><i>2</i>Barbeiro</h3><div class="chips" id="pickBarb"></div></div>
+<div class="step"><h3><i>3</i>Dia</h3><div class="chips" id="pickDay"></div></div>
+<div class="step"><h3><i>4</i>Horário</h3><div id="pickSlot"></div></div>
+<div class="step"><h3><i>5</i>Seus dados</h3>
+<div class="form"><label for="nome">Nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label><label for="fone">WhatsApp<input id="fone" inputmode="tel" autocomplete="tel" placeholder="(61) 99999-9999"></label></div>
+</div>
+</div>
+<aside class="sum" aria-live="polite">
+<h3>Resumo</h3>
+<dl><dt>Serviço</dt><dd id="rServ">Escolha</dd><dt>Barbeiro</dt><dd id="rBarb">Escolha</dd><dt>Dia</dt><dd id="rDay">Escolha</dd><dt>Horário</dt><dd id="rSlot">Escolha</dd><dt>Duração</dt><dd id="rDur">-</dd></dl>
+<div class="total"><span>Total</span><b id="rTot">R$ 0</b></div>
+<button class="btn red" id="confirm" disabled>Confirmar agendamento</button>
+<p class="err" id="err"></p>
+</aside>
+</div>
+</div></section>
+
+<style>
+.mine{background:var(--panel)}
+.mlist{display:grid;gap:10px}
+.mitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mitem b{font-size:17px}
+.mitem span{color:var(--soft);font-size:15px}
+.mitem button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.mitem button:hover{border-color:var(--red2);color:var(--red2)}
+</style>
+<section class="band mine" id="meus" hidden><div class="wrap">
+<div class="sec-h"><h2>Seus agendamentos</h2><span class="note">Ficam salvos neste aparelho.</span></div>
+<div class="mlist" id="mlist"></div>
+</div></section>
+
+<style>
+.team{background:var(--bg)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tcard svg{display:block;width:100%;height:auto}
+.tcard div{padding:16px}
+.tcard h3{font-size:28px}
+.tcard p{margin:4px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}.tcard{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}}
+</style>
+<section class="band team" id="equipe"><div class="wrap">
+<div class="sec-h"><h2>Equipe</h2><span class="note">Barbeiros de exemplo. No site real entram as fotos e nomes da sua equipe.</span></div>
+<div class="tgrid" id="tgrid"></div>
+</div></section>
+
+<style>
+.plans{background:var(--deep)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
+.pcard.top{border:2px solid var(--red);background:#1b1513}
+.pcard h3{font-size:30px}
+.pcard .price{font-size:44px}
+.pcard ul{margin:0;padding-left:18px;color:var(--soft);flex:1}
+.pcard li{margin:4px 0}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band plans" id="planos"><div class="wrap">
+<div class="sec-h"><h2>Planos mensais</h2><span class="note">Valores de exemplo. Assinatura é opcional no site real.</span></div>
+<div class="pgrid">
+<div class="pcard"><h3>Corte</h3><span class="price">R$ 79<small style="font-size:18px">/mês</small></span><ul><li>Cortes ilimitados no mês</li><li>Agendamento com prioridade</li></ul><a class="btn ghost" href="#agenda">Quero esse</a></div>
+<div class="pcard top"><h3>Corte + barba</h3><span class="price">R$ 129<small style="font-size:18px">/mês</small></span><ul><li>Cortes e barbas ilimitados</li><li>Sobrancelha inclusa</li><li>10% em produtos</li></ul><a class="btn red" href="#agenda">Quero esse</a></div>
+<div class="pcard"><h3>Barba</h3><span class="price">R$ 59<small style="font-size:18px">/mês</small></span><ul><li>Barbas ilimitadas no mês</li><li>Toalha quente sempre</li></ul><a class="btn ghost" href="#agenda">Quero esse</a></div>
+</div>
+</div></section>
+
+<style>
+.loc{background:var(--bg)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl td{padding:11px 0;border-bottom:1px solid var(--line)}
+.tbl td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tr.hoje td{font-weight:700}
+.tbl tr.hoje td:first-child::after{content:" · hoje";color:var(--red2)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:28px}
+.faq p{color:var(--soft);margin:8px 0 0}
+.loc h3{font-size:32px;margin-bottom:12px}
+@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band loc" id="local"><div class="wrap lgrid">
+<div><h3>Horários</h3><table class="tbl" id="horas"></table>
+<h3 style="margin-top:28px">Onde estamos</h3><p style="color:var(--soft);margin:0 0 14px">Endereço da sua barbearia aqui, com botão para abrir no Google Maps e no Waze.</p>
+<a class="btn ghost" href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+<div class="faq"><h3>Dúvidas</h3>
+<details><summary>Preciso agendar ou posso chegar na hora?</summary><p>Os dois. Quem agenda tem o horário garantido, e quem chega sem horário é atendido no próximo encaixe.</p></details>
+<details><summary>Quais formas de pagamento?</summary><p>Pix, cartão de débito e crédito, e dinheiro.</p></details>
+<details><summary>Posso remarcar ou cancelar?</summary><p>Pode, pelo próprio site, em "Seus agendamentos", ou pelo WhatsApp.</p></details>
+<details><summary>Atendem criança?</summary><p>Sim, a partir de 2 anos, com hora marcada.</p></details>
+</div>
+</div></section>
+
+<style>
+.final{background:var(--red);color:#fff}
+.final .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.final h2{font-size:clamp(36px,5vw,58px)}
+.final .btn{background:#fff;color:var(--red)}
+footer{background:var(--deep);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;width:min(460px,calc(100% - 32px));background:#fff;color:#14110a;border-radius:14px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.toast h3{font-size:28px;margin-bottom:6px}
+.toast p{margin:0 0 14px;color:#4a463e}
+.toast .cta{gap:8px}
+</style>
+<section class="band final"><div class="wrap"><h2>Seu próximo corte está a um clique</h2><a class="btn" href="#agenda">Agendar horário</a></div></section>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+<span>Modelo de site para barbearias · tudo personalizável</span>
+<span>Criado por Felipe Serpa · WhatsApp (61) 92002-1863</span>
+</div></footer>
+<div class="toast" id="toast" role="dialog" aria-modal="false" hidden>
+<h3>Horário reservado!</h3>
+<p id="tmsg"></p>
+<div class="cta"><button class="btn red" id="tok">Fechar</button><a class="btn ghost" href="#meus" id="tsee" style="border-color:#14110a">Ver agendamentos</a></div>
+</div>
+
+<script>
+{
+const SERV=[
+{id:'c',n:'Corte',d:'Máquina, tesoura ou os dois, com acabamento na navalha.',p:35,m:30},
+{id:'b',n:'Barba',d:'Toalha quente, navalha e hidratação.',p:30,m:30},
+{id:'cb',n:'Corte + barba',d:'O combo mais pedido da casa.',p:60,m:60},
+{id:'pz',n:'Pezinho',d:'Acabamento rápido entre um corte e outro.',p:15,m:15},
+{id:'sb',n:'Sobrancelha',d:'Alinhamento na navalha.',p:15,m:15},
+{id:'pg',n:'Pigmentação',d:'Disfarça falhas na barba ou no cabelo.',p:40,m:30}];
+const BARB=[
+{id:'a',n:'Rafael',e:'Degradê e navalhado',c:'#c8322b'},
+{id:'b',n:'Diego',e:'Barba e visagismo',c:'#2b5fa8'},
+{id:'c',n:'Lucas',e:'Corte social e infantil',c:'#c8b98f'}];
+const HORAS=[['Domingo',null],['Segunda',[9,20]],['Terça',[9,20]],['Quarta',[9,20]],['Quinta',[9,20]],['Sexta',[9,20]],['Sábado',[8,18]]];
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const brl=v=>'R$ '+v;
+const $=id=>document.getElementById(id);
+const st={s:null,b:null,d:null,t:null};
+let meus=[];
+try{meus=JSON.parse(localStorage.getItem('demo-agenda')||'[]')}catch(e){meus=[]}
+const salvar=()=>{try{localStorage.setItem('demo-agenda',JSON.stringify(meus))}catch(e){}};
+
+// serviços (cards)
+$('sgrid').innerHTML=SERV.map(s=>`<div class="scard"><h3>${s.n}</h3><p>${s.d}</p><div class="row"><span class="price">${brl(s.p)}</span><span class="dur">${s.m} min</span></div><button data-s="${s.id}">Agendar este</button></div>`).join('');
+$('sgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;st.s=b.dataset.s;st.t=null;render();$('agenda').scrollIntoView()});
+
+// equipe com avatar desenhado
+const avatar=(c,i)=>`<svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="${['#1b2c26','#18232e','#2a241a'][i]}"/><circle cx="100" cy="64" r="30" fill="#d9b99b"/><path d="M70 58 Q72 30 100 30 Q128 30 130 58 Q118 44 100 46 Q82 44 70 58Z" fill="#1a1410"/><path d="M50 150 Q54 104 100 100 Q146 104 150 150Z" fill="${c}"/><rect x="92" y="88" width="16" height="16" fill="#d9b99b"/></svg>`;
+$('tgrid').innerHTML=BARB.map((b,i)=>`<div class="tcard">${avatar(b.c,i)}<div><h3>${b.n}</h3><p>${b.e}</p></div></div>`).join('');
+
+// próximos 8 dias
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const dias=[...Array(8)].map((_,i)=>{const d=new Date(hoje);d.setDate(d.getDate()+i);return d});
+const chave=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+
+// horários ocupados simulados, sempre iguais para o mesmo dia e barbeiro
+const ocupado=(k,b,h)=>{let s=0;for(const ch of k+b+h)s=(s*31+ch.charCodeAt(0))%9973;return s%10<3};
+const slotsDe=d=>{const hr=HORAS[d.getDay()][1];if(!hr)return[];const r=[];for(let m=hr[0]*60;m<hr[1]*60;m+=30)r.push(m);return r};
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+
+function render(){
+ $('pickServ').innerHTML=SERV.map(s=>`<button class="chip" aria-pressed="${st.s===s.id}" data-v="${s.id}">${s.n}<small>${brl(s.p)} · ${s.m} min</small></button>`).join('');
+ $('pickBarb').innerHTML=BARB.map(b=>`<button class="chip" aria-pressed="${st.b===b.id}" data-v="${b.id}">${b.n}<small>${b.e}</small></button>`).join('');
+ $('pickDay').innerHTML=dias.map((d,i)=>{const fech=!HORAS[d.getDay()][1];return `<button class="chip" aria-pressed="${st.d===i}" data-v="${i}" ${fech?'disabled':''}>${i===0?'Hoje':i===1?'Amanhã':DIAS[d.getDay()]}<small>${d.getDate()} ${MES[d.getMonth()]}${fech?' · fechado':''}</small></button>`}).join('');
+ let html='';
+ if(st.b===null||st.d===null){html='<p class="empty">Escolha o barbeiro e o dia para ver os horários livres.</p>'}
+ else{const d=dias[st.d],k=chave(d),agora=new Date(),minAgora=agora.getHours()*60+agora.getMinutes();
+  const ls=slotsDe(d).map(m=>{const passou=st.d===0&&m<=minAgora;const meu=meus.some(x=>x.k===k&&x.b===st.b&&x.m===m);const off=passou||meu||ocupado(k,st.b,m);return `<button class="slot" data-v="${m}" aria-pressed="${st.t===m}" ${off?'disabled':''}>${hm(m)}</button>`});
+  html=ls.length?`<div class="slots">${ls.join('')}</div>`:'<p class="empty">Sem horários neste dia.</p>'}
+ $('pickSlot').innerHTML=html;
+ const s=SERV.find(x=>x.id===st.s),b=BARB.find(x=>x.id===st.b),d=st.d!==null?dias[st.d]:null;
+ $('rServ').textContent=s?s.n:'Escolha';$('rBarb').textContent=b?b.n:'Escolha';
+ $('rDay').textContent=d?`${DIAS[d.getDay()]}, ${d.getDate()} ${MES[d.getMonth()]}`:'Escolha';
+ $('rSlot').textContent=st.t!==null?hm(st.t):'Escolha';$('rDur').textContent=s?s.m+' min':'-';$('rTot').textContent=brl(s?s.p:0);
+ $('confirm').disabled=!(s&&b&&d&&st.t!==null);
+ renderMeus();
+}
+function renderMeus(){
+ $('meus').hidden=!meus.length;
+ $('mlist').innerHTML=meus.map((x,i)=>`<div class="mitem"><div><b>${x.sn} com ${x.bn}</b><br><span>${x.dl} às ${hm(x.m)} · ${brl(x.p)}</span></div><button data-i="${i}">Cancelar</button></div>`).join('');
+}
+const pick=(id,key,num)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const v=num?+b.dataset.v:b.dataset.v;st[key]=st[key]===v?null:v;if(key!=='t')st.t=null;$('err').textContent='';render()});
+pick('pickServ','s');pick('pickBarb','b');pick('pickDay','d',true);pick('pickSlot','t',true);
+
+$('confirm').addEventListener('click',()=>{
+ const nome=$('nome').value.trim(),fone=$('fone').value.replace(/\D/g,'');
+ if(nome.length<2){$('err').textContent='Digite seu nome.';$('nome').focus();return}
+ if(fone.length<10){$('err').textContent='Digite um WhatsApp com DDD.';$('fone').focus();return}
+ const s=SERV.find(x=>x.id===st.s),b=BARB.find(x=>x.id===st.b),d=dias[st.d];
+ const dl=`${DIAS[d.getDay()]}, ${d.getDate()} ${MES[d.getMonth()]}`;
+ meus.push({k:chave(d),b:st.b,m:st.t,sn:s.n,bn:b.n,p:s.p,dl});salvar();
+ $('tmsg').textContent=`${nome.split(' ')[0]}, seu ${s.n.toLowerCase()} com ${b.n} ficou para ${dl} às ${hm(st.t)}. No site real, a barbearia recebe o aviso na hora e você recebe a confirmação no WhatsApp.`;
+ $('toast').hidden=false;st.t=null;render();$('tok').focus();
+});
+$('tok').addEventListener('click',()=>{$('toast').hidden=true});
+$('tsee').addEventListener('click',()=>{$('toast').hidden=true});
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;meus.splice(+b.dataset.i,1);salvar();render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('toast').hidden=true});
+
+const hd=new Date().getDay(),ord=[1,2,3,4,5,6,0];
+$('horas').innerHTML=ord.map(i=>`<tr class="${i===hd?'hoje':''}"><td>${HORAS[i][0]}</td><td>${HORAS[i][1]?HORAS[i][1][0]+'h às '+HORAS[i][1][1]+'h':'Fechado'}</td></tr>`).join('');
+render();
+}
+</script>
+</body>
+</html>
